@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Khata Register</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="container">
+
+    <header class="header">
+      <h1>Expense Register</h1>
+      <p>Track student expenses</p>
+    </header>
+
+    <section class="card">
+      <h2 class="section-title">Add New Entry</h2>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="studentName">Name</label>
+          <input type="text" id="studentName" placeholder="Student name"/>
+        </div>
+        <div class="field">
+          <label for="lenderName">Boy's Name</label>
+          <input type="text" id="lenderName" placeholder="Your name"/>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="field">
+          <label for="amount">Amount (Rs.)</label>
+          <div class="prefix-wrap">
+            <span class="prefix">Rs.</span>
+            <input type="number" id="amount" placeholder="0" min="1"/>
+          </div>
+        </div>
+        <div class="field">
+          <label for="date">Date</label>
+          <input type="date" id="date"/>
+        </div>
+        <div class="field">
+          <label for="time">Time</label>
+          <input type="time" id="time"/>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="reason">Purpose / Reason</label>
+        <input type="text" id="reason" placeholder="What was the money taken for"/>
+      </div>
+
+      <button class="btn-primary" id="submitBtn">Add List</button>
+    </section>
+
+    <section class="card">
+      <div class="records-header">
+        <div>
+          <h2 class="section-title">All Records</h2>
+          <span class="count-badge" id="countBadge">0 Records</span>
+        </div>
+        <button class="btn-download-all" id="downloadAllBtn" style="display:none;" onclick="downloadAllPDF()">
+          Download receipts
+        </button>
+      </div>
+
+      <div id="tableArea"></div>
+
+      <div class="total-bar" id="totalBar" style="display:none;">
+        <span class="total-label">Total Debt</span>
+        <span class="total-value" id="totalAmount">Rs. 0</span>
+      </div>
+    </section>
+
+  </div>
+
+  <div id="toast">Entry added</div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
